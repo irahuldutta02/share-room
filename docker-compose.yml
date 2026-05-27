@@ -1,0 +1,27 @@
+services:
+  share-room-server:
+    build:
+      context: ./server
+    container_name: share-room-server
+    restart: unless-stopped
+    ports:
+      - "5007:4000"
+    networks:
+      - share-room-network
+
+  share-room-client:
+    build:
+      context: ./client
+    container_name: share-room-client
+    restart: unless-stopped
+    ports:
+      - "3007:80"
+    depends_on:
+      - share-room-server
+    networks:
+      - share-room-network
+
+networks:
+  share-room-network:
+    name: share-room-network
+    driver: bridge
