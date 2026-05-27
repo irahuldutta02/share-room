@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+html, body, #root {
+  background-color: #09090b;
+  color: #e4e4e7;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+/* Custom scrollbar rules for developer dashboard components */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #222226;
+  border-radius: 2px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+/* Chrome autofill styling overrides */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #f4f4f5;
+  -webkit-box-shadow: 0 0 0px 1000px #121214 inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
